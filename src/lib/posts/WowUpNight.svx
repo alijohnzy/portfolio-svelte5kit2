@@ -11,6 +11,7 @@ kind: 'project'
 type: 'Desktop app'
 thumb: 'images/projects/wowupnight-thumb.webp'
 order: 3
+updates: 'releases'
 ---
 
 <a href="https://github.com/alijohnzy/WowUpNight" target="_blank">

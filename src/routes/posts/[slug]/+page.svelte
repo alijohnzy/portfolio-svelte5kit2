@@ -1,14 +1,17 @@
 <script lang="ts">
 	import { asset, resolve } from '$app/paths';
 	import Tags from '#lib/components/Tags.svelte';
+	import Updates from '#lib/components/Updates.svelte';
 	import { period, urlLabel } from '#lib/posts.ts';
 	import { leadImage } from '#lib/shots.ts';
+	import { updateDate } from '#lib/updates.ts';
 	import { formatDate } from '#lib/utils.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 	const Content = $derived(data.content);
 	const back = $derived(data.kind === 'project' ? 'projects' : 'experience');
+	const latest = $derived(data.updates?.updates[0]);
 </script>
 
 <svelte:head>
@@ -40,6 +43,12 @@
 			<time datetime={data.date} class="text-muted">
 				{data.kind === 'project' ? formatDate(data.date) : period(data)}
 			</time>
+			{#if latest?.date}
+				<span class="text-muted">·</span>
+				<a href="#updates" class="text-muted transition-colors hover:text-accent">
+					Updated <time datetime={latest.date}>{updateDate(latest.date)}</time>
+				</a>
+			{/if}
 		</p>
 	</div>
 	<h1 class="mt-3 text-3xl leading-tight font-extrabold tracking-tight text-heading sm:text-4xl">
@@ -67,6 +76,10 @@
 <div class="mt-8" {@attach data.thumb && leadImage(data.slug)}>
 	<Content />
 </div>
+
+{#if data.updates}
+	<Updates feed={data.updates} />
+{/if}
 
 <nav aria-label="More posts" class="mt-16 grid gap-3 border-t border-line pt-8 sm:grid-cols-2">
 	{#each [{ post: data.newer, label: 'Newer' }, { post: data.older, label: 'Older' }] as { post, label } (label)}

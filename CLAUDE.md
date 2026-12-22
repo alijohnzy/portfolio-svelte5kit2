@@ -22,6 +22,7 @@ bun run format         # prettier --write
 bun run test           # unit tests (run once) + e2e
 bun run test:unit      # vitest in watch mode
 bun run test:e2e       # playwright; builds and previews on :4173 first
+bun run updates        # pull app updates from GitHub into src/lib/updates/ (needs `gh auth login`)
 ```
 
 Single test file or Vitest project:
@@ -36,7 +37,7 @@ npx playwright test e2e/demo.test.ts
 Vitest has two projects, defined in `vite.config.ts`:
 
 - **client**: `src/**/*.svelte.{test,spec}.{js,ts}` runs in a real Chromium through `@vitest/browser-playwright` (import `page` from `vitest/browser`) and renders components with `vitest-browser-svelte`.
-- **server**: every other `src/**/*.{test,spec}.{js,ts}` file runs in Node.
+- **server**: every other `src/**/*.{test,spec}.{js,ts}` file, and `scripts/**/*.{test,spec}.{js,ts}`, runs in Node.
 
 `expect.requireAssertions` is on, so a test that makes no assertion fails.
 
@@ -47,7 +48,7 @@ Formatting is Prettier with tabs, single quotes, no trailing commas, a print wid
 **Posts are mdsvex files.** Each project, job or degree is a `.svx` file in `src/lib/posts/`. To add one, add a `.svx` file there; nothing else needs registering. The frontmatter is typed as `PostMeta` in `src/lib/posts.ts`, and `src/lib/posts.spec.ts` fails if a post is missing a required field or points at an image that doesn't exist.
 
 - Required: `title` (the post page's h1), `name` (the short name the lists show, such as `Taskuni` or `Cisco Systems`), `date` (`YYYY-MM-DD`; for a job, the start), `kind` (`project`, `work` or `education`), `type` (a short label such as `Web app`) and `summary` (one sentence, also the page's meta description).
-- Optional: `tags` (shown as chips), `url` (live site; a GitHub `/releases` URL is labelled "Download"), `repo`, `end` (`YYYY-MM-DD`, for jobs), `img` (logo, shown in the post header), `thumb` and `order`.
+- Optional: `tags` (shown as chips), `url` (live site; a GitHub `/releases` URL is labelled "Download"), `repo`, `end` (`YYYY-MM-DD`, for jobs), `img` (logo, shown in the post header), `thumb`, `order` and `updates` (see App updates below).
 - `img` and `thumb` are paths relative to `static/`, such as `images/projects/taskuni-thumb.webp`, and are typed as `AssetPath`, so `asset()` takes them directly.
 - A `project` with a `thumb` (an 800x500 screenshot) is featured on the home page with its screenshot; a `project` without one goes in the Archive table; `work` and `education` go under Experience. `groupPosts()` makes that split.
 - Featured projects are listed by `order` (lowest first), not by date, so every featured project needs a unique `order`; the spec fails otherwise. Archive and Experience are newest first, and a post page's newer/older links always follow the dates.
@@ -55,6 +56,15 @@ Formatting is Prettier with tabs, single quotes, no trailing commas, a print wid
 - `src/lib/posts.ts` loads every post with `import.meta.glob(..., { eager: true })`. The slug is the filename without its extension. `getPosts()` returns the frontmatter sorted by date, newest first. `getPost(slug)` adds the compiled component as `content` and the neighbouring posts by date as `newer` and `older`.
 - `src/routes/posts/[slug]/+page.ts` is a universal load: it returns the post, including the component, and throws a 404 for unknown slugs. `+page.svelte` renders the header (type, date, title, summary, tags, Visit and Source buttons) from the frontmatter, then `data.content`, then newer/older links.
 - mdsvex 1 is a Vite plugin in `vite.config.ts` (not a Svelte preprocessor). Its `templates.default` is `src/lib/components/MarkdownLayout.svelte`, so every `.svx` is wrapped in it. The template only wraps the body in a styled `prose` article; the post page renders everything else. Post bodies can mix Markdown and raw HTML. mdsvex 1 has its own parser: lists need a blank line before them, and `--`/`---` become en/em dashes through `smart_punctuation`.
+
+**App updates.** A project page can show the app's release notes in an Updates section, with the newest entry open, and an "Updated <date>" link in its header. They come from wherever the app publishes them: `bun run updates` (`scripts/sync-updates.ts`) reads each post's `updates` field, fetches through the `gh` CLI (so private repos work once you're signed in), and writes `src/lib/updates/<slug>.json` with the 8 newest entries. Those files are committed, so builds never touch the network: to publish new notes, run `bun run updates`, then commit and push.
+
+- `updates: 'releases'` reads the GitHub releases of the post's `repo` (WowUpNight, Label Map, Sudokusu). Notes that list several versions under `### 1.7.3`-style headings are split into one entry per version.
+- `updates: 'changelog'` reads a Keep a Changelog `CHANGELOG.md` at the root of `repo` (Svelte Migration Analyst). The Unreleased section is left out.
+- `updates: 'whats-new'` reads the `WHATS_NEW` array in `src/lib/whats-new-content.ts` of `repo`, the list an app's own What's new panel and landing page show (Pugger). The script reads that file's syntax tree and never runs it. Its "All updates" link goes to the post's `url`.
+- Add `:owner/name` to read a repo the post doesn't link to, such as a private one: `whats-new:alijohnzy/wowsu`.
+- A post without `updates` is left alone, so a feed written by hand in `src/lib/updates/` stays. `src/lib/updates.ts` holds the `Update` type, and the parsers live in `scripts/release-notes.ts`, which is tested by `scripts/release-notes.spec.ts`.
+- Notes are rendered as text, with bold, italics, code and https links picked out by `inlineMarkdown()` and drawn by `InlineMarkdown.svelte`, never as raw HTML.
 
 **Layout.** The design is a two-column split at `lg`: `src/routes/+layout.svelte` puts `Sidebar.svelte` in a sticky left column and the page in the right one; below `lg` the sidebar stacks above the page. The layout also turns on View Transitions through `onNavigate`.
 

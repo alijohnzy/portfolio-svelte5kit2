@@ -8,6 +8,7 @@ repo: 'https://github.com/alijohnzy/pbi-label-map'
 url: 'https://github.com/alijohnzy/pbi-label-map/releases/latest'
 kind: 'project'
 type: 'Power BI visual'
+updates: 'releases'
 ---
 
 Label Map is a custom map visual for Power BI. It takes the same fields as the built-in Azure Maps visual (Location, Latitude, Longitude, Legend, Size and Tooltips) and adds two of its own: a Label value and Bubble text, which print any measure or column next to and inside each point.

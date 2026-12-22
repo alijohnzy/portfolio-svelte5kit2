@@ -10,6 +10,7 @@ kind: 'project'
 type: 'Web platform'
 thumb: 'images/projects/pugger-thumb.webp'
 order: 4
+updates: 'whats-new:alijohnzy/wowsu'
 ---
 
 <a href="https://pugger.app" target="_blank">

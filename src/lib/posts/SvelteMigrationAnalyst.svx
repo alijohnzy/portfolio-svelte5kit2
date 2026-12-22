@@ -7,6 +7,7 @@ tags: ['Claude Code', 'Node.js', 'Svelte 5', 'Tooling']
 repo: 'https://github.com/alijohnzy/svelte5-migration-analyst'
 kind: 'project'
 type: 'Dev tool'
+updates: 'changelog'
 ---
 
 Framework migrations get sold on numbers nobody measured. This Claude Code skill measures what moving an app to Svelte 5 and SvelteKit would actually buy, including the numbers that argue against migrating, and then plans the migration in phases.
