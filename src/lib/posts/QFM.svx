@@ -1,7 +1,14 @@
 ---
 title: 'Quest for Mentors: University Students Support Portal'
+name: 'Quest for Mentors'
 date: '2018-07-02'
-img: 'mentor48x.png'
+img: 'images/mentor48x.png'
+kind: 'project'
+type: 'Thesis project'
+summary: 'A student and alumni mentorship platform with quests and chat, built as my bachelor''s thesis.'
+tags: ['Angular', 'PWA']
+url: 'https://alijohnzy.github.io/QFM/'
+repo: 'https://github.com/alijohnzy/QFM'
 ---
 
 <a href="https://alijohnzy.github.io/QFM/" target="_blank" style="display: flex; flex-direction: row; justify-content: space-evenly; max-width: 100%" >

@@ -1,7 +1,15 @@
 ---
 title: 'My_Stuff: Fully Progressive Web App'
+name: 'My_Stuff'
 date: '2020-10-10'
-img: 'mystufflogo.png'
+img: 'images/mystufflogo.png'
+kind: 'project'
+type: 'PWA'
+summary: 'A note-taking PWA for every platform that keeps all of your notes on your own device.'
+tags: ['Svelte', 'SvelteKit', 'IndexedDB', 'PWA']
+url: 'https://mystuff-murex.vercel.app/'
+repo: 'https://github.com/alijohnzy/myStuff'
+thumb: 'images/projects/mystuff-thumb.webp'
 ---
 
 <br/>

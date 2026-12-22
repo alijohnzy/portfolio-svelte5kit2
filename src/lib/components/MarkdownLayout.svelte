@@ -1,19 +1,12 @@
 <script lang="ts">
-	import { resolve } from '$app/paths';
-	import { formatDate } from '#lib/utils.ts';
+	import type { Snippet } from 'svelte';
 
-	let { title, date, children } = $props();
+	// mdsvex also passes the post's frontmatter as props; the post page renders it.
+	let { children }: { children: Snippet } = $props();
 </script>
 
-<br />
-<article class="mx-auto prose prose-invert">
-	<h1>{title}</h1>
-	{#if date}
-		<div class="text-gray-400">
-			<time datetime={date}>{formatDate(date)}</time>
-		</div>
-	{/if}
+<article
+	class="prose max-w-none prose-invert prose-headings:font-bold prose-headings:text-heading prose-a:font-semibold prose-a:text-accent prose-a:no-underline hover:prose-a:underline prose-strong:text-heading prose-li:marker:text-accent prose-img:rounded-xl prose-img:border prose-img:border-edge"
+>
 	{@render children()}
 </article>
-<br />
-<a href={resolve('/')} class="flex items-center space-x-4">← Back to Home</a>

@@ -3,51 +3,68 @@
 @plugin '@tailwindcss/forms';
 
 @theme {
-	--color-base: #0d1532;
-	--color-primary: #191654;
-	--color-secondary: #43c6ac;
-	--color-accent: #18ffff;
-	--color-text: #e0f2f1;
-	--color-section: #1d7e5a;
-	--color-primary-section: #1b963d;
-	--color-secondary-section: #81c745;
-	--color-accent-section: #ffa0d6;
+	--font-sans: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+	--font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+	/* Page and surfaces */
+	--color-base: #0b1221;
+	--color-panel: #121c31;
+	--color-line: #18233a;
+	--color-edge: #22304d;
+
+	/* Text, from quietest to loudest */
+	--color-muted: #66758f;
+	--color-text: #9aa8bf;
+	--color-heading: #eef3fb;
+
+	/* Brand */
+	--color-accent: #43c6ac;
+	--color-accent-soft: #7fdcc8;
+	--color-accent-ink: #062a22;
 }
 
 @layer base {
 	html {
-		font-family: 'Source Sans Pro', sans-serif;
+		color-scheme: dark;
+		scroll-padding-top: 2rem;
+		-webkit-font-smoothing: antialiased;
 	}
 
 	body {
-		-ms-overflow-style: none;
-		scrollbar-width: none;
-		overflow-y: scroll;
+		@apply bg-base font-sans text-text;
+		background-image: radial-gradient(
+			56rem 40rem at 10% -10%,
+			--alpha(var(--color-accent) / 9%),
+			transparent 70%
+		);
+		background-attachment: fixed;
 	}
 
-	body::-webkit-scrollbar {
-		display: none;
+	::selection {
+		@apply bg-accent text-accent-ink;
 	}
 
-	a {
-		@apply inline-block text-accent transition-all duration-300 ease-in-out hover:-translate-y-1 hover:underline;
+	:focus-visible {
+		@apply rounded-sm outline-2 outline-offset-2 outline-accent;
 	}
 
 	img {
 		@apply block max-w-full;
 	}
-
-	li::marker {
-		color: white!;
-	}
 }
 
-@layer utilities {
-	.scrollbar-hide {
-		-ms-overflow-style: none;
-		scrollbar-width: none;
-	}
-	.scrollbar-hide::-webkit-scrollbar {
-		display: none;
-	}
+@utility label {
+	@apply font-sans text-xs font-bold tracking-[0.14em] uppercase;
+}
+
+@utility chip {
+	@apply rounded-full bg-accent/10 px-2.5 py-1 font-mono text-[11px] leading-none text-accent-soft;
+}
+
+@utility button {
+	@apply inline-flex items-center gap-2 rounded-xl border border-edge px-4 py-2.5 text-sm font-semibold text-heading transition-colors hover:border-accent hover:text-accent;
+}
+
+@utility button-primary {
+	@apply border-accent bg-accent text-accent-ink hover:bg-accent-soft hover:text-accent-ink;
 }

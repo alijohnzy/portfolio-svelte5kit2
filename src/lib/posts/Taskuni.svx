@@ -1,10 +1,14 @@
 ---
 title: 'Taskuni: Checklists and Procedures, One Step at a Time'
+name: 'Taskuni'
 date: '2026-09-26'
-img: 'projects/taskuni-icon.png'
+img: 'images/projects/taskuni-icon.png'
 summary: 'Write the Steps once, follow them every time. A free, private app for checklists and procedures.'
 tags: ['SvelteKit 3', 'Svelte 5', 'Convex', 'PWA', 'Encryption']
 url: 'https://taskuni.com'
+kind: 'project'
+type: 'Web app'
+thumb: 'images/projects/taskuni-thumb.webp'
 ---
 
 <a href="https://taskuni.com" target="_blank">

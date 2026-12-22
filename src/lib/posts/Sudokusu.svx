@@ -1,7 +1,15 @@
 ---
 title: 'Sudokusu - A free Sudoku game'
+name: 'Sudokusu'
 date: '2025-01-31'
-img: 'sudokuicon.png'
+img: 'images/sudokuicon.png'
+kind: 'project'
+type: 'PWA game'
+summary: 'A free Sudoku game with no ads and no data collection. Built in two weeks, and it plays offline.'
+tags: ['SvelteKit', 'Tailwind CSS', 'PWA']
+url: 'https://sudokusu.vercel.app'
+repo: 'https://github.com/alijohnzy/sudokusu'
+thumb: 'images/projects/sudokusu-thumb.webp'
 ---
 
 <a href="https://sudokusu.vercel.app/" style="display: flex; ; flex-direction: row; justify-content: space-evenly; max-width: 100%" target="_blank">

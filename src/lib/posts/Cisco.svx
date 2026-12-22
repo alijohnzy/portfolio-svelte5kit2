@@ -1,7 +1,13 @@
 ---
 title: 'Cisco Systems Software Engineering'
 date: '2021-08-01'
-img: 'Cisco_light.svg'
+img: 'images/Cisco_light.svg'
+name: 'Cisco Systems'
+kind: 'work'
+type: 'Software Engineer'
+end: '2024-04-01'
+summary: 'Worked on MSX, Xpresso and OneDevX: micro-frontends in Angular and React, and services in Go.'
+tags: ['Angular', 'React', 'Go', 'Micro-frontends']
 ---
 
 <a href="https://www.cisco.com/c/en/us/support/cloud-systems-management/managed-services-accelerator/series.html" style="display: flex; justify-content: center" target="_blank">

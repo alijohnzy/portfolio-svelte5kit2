@@ -1,11 +1,15 @@
 ---
 title: '4-Day Plan: An Offline Workout Tracker'
+name: '4-Day Plan'
 date: '2026-07-28'
-img: 'projects/workout-icon.png'
+img: 'images/projects/workout-icon.png'
 summary: 'An offline-first workout tracker for a gym with no signal: one HTML file, no build step, no account, no server.'
 tags: ['PWA', 'Vanilla JS', 'Offline-first']
 url: 'https://alijohnzy.github.io/workout-tracker/'
 repo: 'https://github.com/alijohnzy/workout-tracker'
+kind: 'project'
+type: 'PWA'
+thumb: 'images/projects/workout-thumb.webp'
 ---
 
 <a href="https://alijohnzy.github.io/workout-tracker/" target="_blank" style="display: flex; justify-content: center">

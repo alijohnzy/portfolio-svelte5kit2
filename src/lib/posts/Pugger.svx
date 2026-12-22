@@ -1,10 +1,14 @@
 ---
 title: 'Pugger: Teams, Guilds & Events for World of Warcraft'
+name: 'Pugger'
 date: '2025-02-19'
-img: 'projects/pugger-icon.png'
+img: 'images/projects/pugger-icon.png'
 summary: 'A real-time guild and team platform for World of Warcraft, with rosters, events, attendance and Discord sign-ups.'
 tags: ['SvelteKit', 'Svelte 5', 'Convex', 'OAuth', 'PWA']
 url: 'https://pugger.app'
+kind: 'project'
+type: 'Web platform'
+thumb: 'images/projects/pugger-thumb.webp'
 ---
 
 <a href="https://pugger.app" target="_blank">

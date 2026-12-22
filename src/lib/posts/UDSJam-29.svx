@@ -1,7 +1,13 @@
 ---
 title: 'EvoCatcher - Itch.io Game Jam'
+name: 'EvoCatcher'
 date: '2024-03-01'
-img: 'evocatch.jpg'
+img: 'images/evocatch.jpg'
+kind: 'project'
+type: 'Game jam'
+summary: 'Catch and evolve falling species. I was the UI and gameplay programmer; we placed #12 overall in a 10-day jam.'
+tags: ['Game jam', 'UI', 'Gameplay']
+url: 'https://itch.io/jam/udc-jam-29/rate/2576159'
 ---
 
 <a href="https://itch.io/jam/udc-jam-29/rate/2576159" style="display: flex; justify-content: center" target="_blank">

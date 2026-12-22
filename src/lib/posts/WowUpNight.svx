@@ -1,11 +1,15 @@
 ---
 title: 'WowUpNight: A Native World of Warcraft Addon Manager'
+name: 'WowUpNight'
 date: '2026-06-03'
-img: 'projects/wowupnight-icon.png'
+img: 'images/projects/wowupnight-icon.png'
 summary: 'A fork of the WowUp addon manager, rebuilt with Tauri and Svelte: a tenth of the download and much faster to start.'
 tags: ['Tauri', 'Svelte 5', 'Rust', 'Desktop app']
 repo: 'https://github.com/alijohnzy/WowUpNight'
 url: 'https://github.com/alijohnzy/WowUpNight/releases/latest'
+kind: 'project'
+type: 'Desktop app'
+thumb: 'images/projects/wowupnight-thumb.webp'
 ---
 
 <a href="https://github.com/alijohnzy/WowUpNight" target="_blank">
