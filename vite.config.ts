@@ -1,4 +1,8 @@
+import { mdsvex } from 'mdsvex';
+import adapter from '@sveltejs/adapter-vercel';
+import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import { paraglideVitePlugin } from '@inlang/paraglide-js';
+import { playwright } from '@vitest/browser-playwright';
 import devtoolsJson from 'vite-plugin-devtools-json';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vitest/config';
@@ -7,7 +11,18 @@ import { sveltekit } from '@sveltejs/kit/vite';
 export default defineConfig({
 	plugins: [
 		tailwindcss(),
-		sveltekit(),
+		mdsvex({
+			extensions: ['.svx', '.md'],
+			smart_punctuation: { dashes: true },
+			templates: {
+				default: '#lib/components/MarkdownLayout.svelte'
+			}
+		}),
+		sveltekit({
+			preprocess: vitePreprocess(),
+			extensions: ['.svelte', '.svx', '.md'],
+			adapter: adapter()
+		}),
 		devtoolsJson(),
 		paraglideVitePlugin({
 			project: './project.inlang',
@@ -21,15 +36,13 @@ export default defineConfig({
 				extends: './vite.config.ts',
 				test: {
 					name: 'client',
-					environment: 'browser',
 					browser: {
 						enabled: true,
-						provider: 'playwright',
-						instances: [{ browser: 'chromium' }]
+						provider: playwright(),
+						instances: [{ browser: 'chromium', headless: true }]
 					},
 					include: ['src/**/*.svelte.{test,spec}.{js,ts}'],
-					exclude: ['src/lib/server/**'],
-					setupFiles: ['./vitest-setup-client.ts']
+					exclude: ['src/lib/server/**']
 				}
 			},
 			{

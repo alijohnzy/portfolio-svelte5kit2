@@ -1,23 +1,24 @@
 <script lang="ts">
-import { onNavigate } from "$app/navigation";
-import "../app.css";
-import { resolve } from "$app/paths";
-import { page } from "$app/state";
+	import { onNavigate } from '$app/navigation';
+	import '../app.css';
+	import { resolve } from '$app/paths';
+	import { page } from '$app/state';
 
-const { children } = $props();
-let imgHover = $state(false);
-const home = $derived(page.url.pathname === "/");
-const name = "John Can Aygin";
+	const { children } = $props();
+	let imgHover = $state(false);
+	const home = $derived(page.url.pathname === '/');
+	const name = 'John Can Aygin';
 
-const pictureAnimate = () => {
-	const count = setInterval(() => {
-		imgHover = true;
-	}, 4000);
+	const pictureAnimate = () => {
+		const count = setInterval(() => {
+			imgHover = true;
+		}, 4000);
 
-	return clearInterval(count);
-};
-onNavigate((navigation) => {
-	if (!document.startViewTransition) return;
+		return clearInterval(count);
+	};
+	onNavigate((navigation) => {
+		if (navigation.shallow && navigation.type === 'goto') return;
+		if (!document.startViewTransition) return;
 
 		return new Promise((resolve) => {
 			document.startViewTransition(async () => {
@@ -45,12 +46,12 @@ onNavigate((navigation) => {
 					<h1 class="text-4xl font-bold">{name}</h1>
 				{:else}
 					<div class="mb-4">
-						<a href={resolve("/")}>
+						<a href={resolve('/')}>
 							<img src="/images/profile.jpeg" alt={name} class="h-24 w-24 rounded-full shadow-md" />
 						</a>
 					</div>
 					<h2 class="text-2xl font-bold">
-						<a href={resolve("/")} class="text-text hover:no-underline">{name}</a>
+						<a href={resolve('/')} class="text-text hover:no-underline">{name}</a>
 					</h2>
 				{/if}
 			</header>
