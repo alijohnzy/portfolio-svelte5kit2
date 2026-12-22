@@ -1,0 +1,25 @@
+---
+title: 'Svelte 5 Migration Analyst: A Claude Code Skill'
+name: 'Svelte 5 Migration Analyst'
+date: '2026-07-28'
+summary: 'Measures what migrating an app to Svelte 5 and SvelteKit would actually buy, then plans the migration.'
+tags: ['Claude Code', 'Node.js', 'Svelte 5', 'Tooling']
+repo: 'https://github.com/alijohnzy/svelte5-migration-analyst'
+kind: 'project'
+type: 'Dev tool'
+updates: 'changelog'
+---
+
+Framework migrations get sold on numbers nobody measured. This Claude Code skill measures what moving an app to Svelte 5 and SvelteKit would actually buy, including the numbers that argue against migrating, and then plans the migration in phases.
+
+It measures instead of guessing. Three Node scripts only report what they can read off disk:
+
+- `analyze.mjs` resolves the real transitive dependency closure from `node_modules` (npm, yarn and pnpm), detects the deployment target and counts declared routes
+- `attribute.mjs` decodes the build's sourcemaps and attributes the bytes that actually ship to each npm package
+- `predict.mjs` records the report's claims as predictions, then scores them against fresh measurements at every phase gate
+
+I validated it against a complete production migration: a 49-component Angular 17 to Svelte 5 port of the WowUp addon manager (which became [WowUpNight](/posts/WowUpNight)). Scoring the assessment against what actually happened found two bugs in the tooling, both now fixed and covered by regression tests.
+
+It also says plainly when a migration is not worth it. A measured 47% smaller bundle bought 17% faster startup, and if the bottleneck is a slow API call or heavy images, the verdict says "do not migrate".
+
+Source code: <https://github.com/alijohnzy/svelte5-migration-analyst>

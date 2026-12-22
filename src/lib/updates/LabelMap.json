@@ -1,0 +1,123 @@
+{
+	"source": "https://github.com/alijohnzy/pbi-label-map/releases",
+	"updates": [
+		{
+			"date": "2026-10-29",
+			"version": "1.7.4",
+			"title": "Hide notes",
+			"sections": [
+				{
+					"title": "",
+					"items": [
+						"**Format → Notes on the map** turns off the yellow note's informational messages: *Approximate placements* (rows placed at a state/province or postal-area centre, e.g. \"28 location(s) only name a state/province\") and *Rows not on the map* (not found, ZIP or postal code from another state/province, no location). The tooltip's **Placed by** line still says how each point was placed. Lookup progress and problems with a map service or key always show."
+					]
+				}
+			],
+			"url": "https://github.com/alijohnzy/pbi-label-map/releases/tag/v1.7.4"
+		},
+		{
+			"date": "2026-10-29",
+			"version": "1.7.3",
+			"sections": [
+				{
+					"title": "",
+					"items": [
+						"**↻ button** under the zoom buttons (while editing): click, then click again to confirm, to look up all locations again."
+					]
+				}
+			],
+			"url": "https://github.com/alijohnzy/pbi-label-map/releases/tag/v1.7.3"
+		},
+		{
+			"date": "2026-10-29",
+			"version": "1.7.2",
+			"sections": [
+				{
+					"title": "",
+					"items": [
+						"A Location that only names a state or province (`PQ, CA`) is placed at its centre and marked approximate.",
+						"Tooltips show **Placed by** (service, saved in the report, ZIP/postal-area centre, or state/province centre).",
+						"*Format → Geocoding → Look up all locations again* clears saved locations.",
+						"The yellow note shows the visual's version."
+					]
+				}
+			],
+			"url": "https://github.com/alijohnzy/pbi-label-map/releases/tag/v1.7.3"
+		},
+		{
+			"date": "2026-10-29",
+			"version": "1.7.1",
+			"sections": [
+				{
+					"title": "",
+					"items": [
+						"Locations saved in a report by older versions are re-checked against the row's state/province; any outside it are looked up again (fixes Québec rows saved in Saskatchewan).",
+						"A Canadian postal code from another province than the row says is handled like a ZIP from another state."
+					]
+				}
+			],
+			"url": "https://github.com/alijohnzy/pbi-label-map/releases/tag/v1.7.3"
+		},
+		{
+			"date": "2026-10-29",
+			"version": "1.7.0",
+			"title": "Legend filter",
+			"sections": [
+				{
+					"title": "",
+					"items": [
+						"Click a legend entry to show only that one; click others to add them, or again to remove (no Ctrl needed). The other visuals filter to the picked entries, like Azure Maps.",
+						"`PQ`, `P.Q.`, `Que.` are read as Québec; `NF`/`LB`/`Nfld.`, `YK`, `B.C.`, `N.S.`, `Sask.`, `Alta.`, `Man.`, `Ont.` work too.",
+						"French street names (`Rue Principale`, `Rang 3`) count as streets; `St. John's` is a town."
+					]
+				}
+			],
+			"url": "https://github.com/alijohnzy/pbi-label-map/releases/tag/v1.7.3"
+		},
+		{
+			"date": "2026-10-29",
+			"version": "1.6.3",
+			"title": "Street and town first",
+			"sections": [
+				{
+					"title": "",
+					"items": [
+						"OpenStreetMap is asked street + town, then the street name without the house number + town, then the town, each checked against the row's state and ZIP/postal area. The ZIP or postal-area centre is the last resort.",
+						"A garbled ZIP field (e.g. `6221` on an Illinois row) is ignored instead of being looked up with the address."
+					]
+				}
+			],
+			"url": "https://github.com/alijohnzy/pbi-label-map/releases/tag/v1.7.3"
+		},
+		{
+			"date": "2026-10-29",
+			"version": "1.6.2",
+			"title": "Addresses and PO boxes",
+			"sections": [
+				{
+					"title": "",
+					"items": [
+						"Each part of Location is read as country, state, ZIP, street, town or PO box. PO boxes, rural routes and unit numbers are left out of lookups; a street without a town goes to its ZIP or postal-area centre.",
+						"Street names like `California Street` and the direction `NE` aren't read as states.",
+						"`561756` right after the state is read as ZIP 56175.",
+						"A ZIP from another state than the row says (`US, TX, 54214`) is looked up by town if there is one, otherwise listed in the yellow note instead of being placed."
+					]
+				}
+			],
+			"url": "https://github.com/alijohnzy/pbi-label-map/releases/tag/v1.7.3"
+		},
+		{
+			"date": "2026-10-29",
+			"version": "1.6.1",
+			"sections": [
+				{
+					"title": "",
+					"items": [
+						"ZIP+4 without the dash (`561751234`) and ZIPs that lost their leading zero (`2134` for `02134`) are recognized after the state."
+					]
+				}
+			],
+			"url": "https://github.com/alijohnzy/pbi-label-map/releases/tag/v1.7.3"
+		}
+	]
+}

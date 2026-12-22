@@ -1,12 +1,17 @@
 ---
 title: 'Toon Tanks: Unreal Engine Project'
+name: 'Toon Tanks'
 date: '2020-10-15'
-img: 'UE_Logo_Icon_Black.png'
+img: 'images/UE_Logo_Icon_Black.png'
+kind: 'project'
+type: 'Game prototype'
+summary: 'A third-person tank game prototype in Unreal Engine, built with Blueprints and C++.'
+tags: ['Unreal Engine', 'C++', 'Blueprints']
+repo: 'https://github.com/alijohnzy/ToonTanks-4.25'
 ---
 
 [![Watch the video](https://img.youtube.com/vi/XGX0F37rRSc/maxresdefault.jpg)](https://youtu.be/XGX0F37rRSc)
 
-
 Toon Tanks is a tank controlling TPS game prototype I made using Unreal Engine. I used Blueprint and C++ components.
 
-For the source code, click here: <https://github.com/gageracer/ToonTanks-4.25>
+For the source code, click here: <https://github.com/alijohnzy/ToonTanks-4.25>

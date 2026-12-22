@@ -1,7 +1,13 @@
 ---
 title: 'Cisco Systems Software Engineering'
 date: '2021-08-01'
-img: 'Cisco_light.svg'
+img: 'images/Cisco_light.svg'
+name: 'Cisco Systems'
+kind: 'work'
+type: 'Software Engineer'
+end: '2024-04-01'
+summary: 'Worked on MSX, Xpresso and OneDevX: micro-frontends in Angular and React, and services in Go.'
+tags: ['Angular', 'React', 'Go', 'Micro-frontends']
 ---
 
 <a href="https://www.cisco.com/c/en/us/support/cloud-systems-management/managed-services-accelerator/series.html" style="display: flex; justify-content: center" target="_blank">
@@ -13,6 +19,7 @@ From August 2021 to April 2024, I worked at Cisco Systems as a Software Engineer
 While I started with Angular development, I quickly moved into full-stack development using React and Go. I led a significant migration project converting Java microservices to Go, which improved our API performance and maintainability. On the frontend, I built new features using React while maintaining existing Angular components.
 
 Some key projects included:
+
 - Migrating critical microservices from Java to Go
 - Building modern Angular & React components for new features
 - Building components that are micro-frontend compliant for OneDevX
@@ -21,6 +28,7 @@ Some key projects included:
 - Developing and consuming RESTful APIs using Swagger
 
 The tech stack I worked with included:
+
 - Frontend: React, Angular, TypeScript, HTML, SCSS
 - Backend: Go, Python (previously Java)
 - Testing: Jest, Cypress

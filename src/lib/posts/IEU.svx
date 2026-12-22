@@ -1,7 +1,12 @@
 ---
 title: 'Izmir University of Economics Computer Engineering'
 date: '2018-06-12'
-img: 'ieulogo2.png'
+img: 'images/ieulogo2.png'
+name: 'Izmir University of Economics'
+kind: 'education'
+type: 'B.Sc. Computer Engineering'
+summary: 'Electives in machine learning, security, image processing and game development.'
+tags: []
 ---
 
 <a href="https://www.ieu.edu.tr/en" style="display: flex; justify-content: center" target="_blank">

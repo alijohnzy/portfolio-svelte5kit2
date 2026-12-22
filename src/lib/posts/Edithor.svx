@@ -1,0 +1,32 @@
+---
+title: 'Edithor: Smart Text Chunking for AI Voiceovers'
+name: 'Edithor'
+date: '2025-11-21'
+summary: 'Splits long voiceover scripts into chunks AI voice tools can handle, without breaking sentences.'
+tags: ['SvelteKit', 'Svelte 5', 'shadcn-svelte', 'Tailwind CSS']
+url: 'https://edithorsu.vercel.app'
+repo: 'https://github.com/alijohnzy/edithor'
+kind: 'project'
+type: 'Web app'
+thumb: 'images/projects/edithor-thumb.webp'
+order: 6
+---
+
+<a href="https://edithorsu.vercel.app" target="_blank">
+<img alt="Edithor's two tools: Text Chunking and Segment Refactoring" src="/images/projects/edithor-shot.webp" />
+</a>
+
+AI voiceover tools can only read so much text at once, and a plain character-count splitter cuts sentences in half. Edithor splits long voiceover scripts into chunks of the size you choose while keeping every sentence whole. All of the processing happens in the browser, so your text never leaves your device.
+
+Features:
+
+- Paste a script or upload a text file, and set the chunk size (500 characters by default)
+- Preview the chunks before downloading
+- Download a single file with numbered chunk headers, or one file per chunk in a ZIP
+- Segment Refactoring fixes AI-generated segment markers: their numbering and character counts
+
+Built with SvelteKit, Svelte 5, Tailwind CSS 4 and shadcn-svelte, and tested with Vitest and Playwright.
+
+Try it here: <https://edithorsu.vercel.app>
+
+Source code: <https://github.com/alijohnzy/edithor>

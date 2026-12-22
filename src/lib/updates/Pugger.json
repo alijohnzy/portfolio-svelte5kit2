@@ -1,0 +1,193 @@
+{
+	"source": "https://pugger.app",
+	"updates": [
+		{
+			"date": "2026-12",
+			"version": "2.190.0",
+			"title": "Fill Your Event from the Front Page",
+			"summary": "An event can now be shown on Pugger’s front page, where anyone can see it and sign up, before they even have an account.",
+			"sections": [
+				{
+					"title": "Your events",
+					"items": [
+						"An event that takes Guest sign-ups has a second switch: Show on the front page. It’s off until you turn it on, when you create the event or later when you edit it, and templates remember it.",
+						"The event appears 12 hours before it starts and stays until it ends, while there’s room. What runs now comes first.",
+						"Visitors see the title, the time in their own time zone, your group’s name, the version of WoW and the places still open. They never see who signed up there.",
+						"Joining leads to the event’s own page, where they sign up with Battle.net as a Guest.",
+						"Above them, the front page says how many events are running right now and how many teams are playing. That counts every event, shown there or not, as numbers only."
+					]
+				},
+				{
+					"title": "Fixed",
+					"items": [
+						"A repeating event now keeps its Guest sign-ups. The switch was on in the form, but the events it made were closed to Guests."
+					]
+				}
+			]
+		},
+		{
+			"date": "2026-12",
+			"version": "2.189.0",
+			"title": "Guild Hive Is Now Pugger",
+			"summary": "Same app, new name and a new address: pugger.app. Your guilds, teams, characters and events are all here.",
+			"sections": [
+				{
+					"title": "What moved",
+					"items": [
+						"The old address, hiveguild.site, is no longer ours. Bookmark pugger.app, and don’t sign in anywhere on the old one.",
+						"Sign in once with Battle.net, as before. Everything kept on your account comes with you.",
+						"What was remembered by your browser starts fresh on the new address, such as your panel layout.",
+						"The Privacy Policy and Terms of Service are rewritten for the new name. They now say what is stored, who it is shared with and when it is deleted."
+					]
+				},
+				{
+					"title": "What to do once",
+					"items": [
+						"If you installed the app, remove the old one and install it again from pugger.app.",
+						"Turn notifications on again in your Profile. The old address can’t pass them on.",
+						"The WoW addon is called Pugger in the game now. It keeps its folder, your Shortlist and /gh, and /pugger works too."
+					]
+				},
+				{
+					"title": "The front page is a watch",
+					"items": [
+						"The logo and the stars turn by your own clock, and glide instead of jumping. The ring goes round once an hour, the hexagons once a day, and a small star once a minute.",
+						"Scroll down and the logo drifts back behind the stars, big enough to watch it move.",
+						"The first screen now says what you get: teams that play when you do, a say in who joins yours, sign-ups in Discord and reminders on your phone. Find your team opens the team search once you’re signed in, and a search that finds none offers to start your own.",
+						"Each step now plays out in front of you, and the dashboard on it shows the real panels, in English or Turkish.",
+						"Every other page has the front page’s sky now, stars and color included, without the logo in it."
+					]
+				},
+				{
+					"title": "One look everywhere",
+					"items": [
+						"Panels and pages share the front page’s look: its lettering for titles, a hexagon with an icon on every panel, gold for the button that matters, and calmer borders.",
+						"The name at the top is in gold letters instead of purple.",
+						"Your colors still rule. Class color, one color for everything, a color per class, a guild’s color and all six strength sliders work as before, and the new icons and tabs follow them.",
+						"Signing in, joining by link, creating a guild, choosing a character and the public event page are redrawn, and a missing page now shows the way back.",
+						"More of the app is in Turkish: the public event page, the setup guide, roster sync, the activity log, guild news, and dates on events.",
+						"In a short panel, the end of an open list no longer hides under the next header."
+					]
+				}
+			]
+		},
+		{
+			"date": "2026-11",
+			"version": "2.188.0",
+			"title": "Refresh Signs You In Again by Itself",
+			"summary": "When your Battle.net sign-in has run out, Refresh renews it in a small Battle.net window and carries on, without leaving the page.",
+			"sections": [
+				{
+					"title": "Your characters",
+					"items": [
+						"A Battle.net sign-in runs out after about a day, and new characters can only be looked for with it. Refresh now notices, opens a small Battle.net window, and carries on once Battle.net has answered.",
+						"The window usually closes by itself at once, since Battle.net still remembers you. If it asks for your password, sign in there; the page stays where it is.",
+						"If the window is blocked or doesn’t finish, the note says so and shows a Sign in again button that does the same."
+					]
+				}
+			]
+		},
+		{
+			"date": "2026-11",
+			"version": "2.187.1",
+			"title": "Refresh Finds New Characters",
+			"summary": "Refresh on your Profile now brings in characters you made since signing in, in any version of the game.",
+			"sections": [
+				{
+					"title": "Your characters",
+					"items": [
+						"Refresh asks Battle.net about every version of the game, so your first character in a version you hadn’t played comes in too. Before, it only asked about versions you already had characters in.",
+						"Battle.net lists a new character once you quit the game. Going back to the character screen isn’t enough. Refresh after quitting.",
+						"If Battle.net doesn’t send your character list, Refresh tells you instead of saying \"up to date\". Signing in again brings new characters in."
+					]
+				}
+			]
+		},
+		{
+			"date": "2026-11",
+			"version": "2.187.0",
+			"title": "Your Guild on Every Card",
+			"summary": "Each character on your Profile now says which guild and teams it is in, and the list scrolls and fits properly on a phone.",
+			"sections": [
+				{
+					"title": "Your characters",
+					"items": [
+						"Each character card has a Guild line, with its rank, and a Teams line. A guild that isn’t on Guild Hive is named too, marked \"not on Guild Hive\".",
+						"Refresh picks up a guild you joined in game. If that guild is on Guild Hive, your character joins it there once the guild’s roster on Battle.net lists it, just as signing in again would.",
+						"Like a level, a new guild reaches Battle.net when you log out of the character."
+					]
+				},
+				{
+					"title": "On a phone",
+					"items": [
+						"My Characters scrolls when you swipe on a character card. Before, a swipe inside a version or a guild group did nothing.",
+						"The version and guild groups inside My Characters no longer each add a box and padding, so the cards use the full width. The character page’s groups do the same."
+					]
+				}
+			]
+		},
+		{
+			"date": "2026-11",
+			"version": "2.186.0",
+			"title": "Update a Character From Its Name",
+			"summary": "Right-click a character’s name, or click it, and pick Update character to read its level from Battle.net now.",
+			"sections": [
+				{
+					"title": "Character name menu",
+					"items": [
+						"Update character reads the character’s own Battle.net profile and saves its level everywhere Guild Hive shows it: your Profile, team lists and the guild roster. It works for every version of the game, WoW Forever included.",
+						"It is there for your own characters, and for members of a guild or team roster you manage.",
+						"If Battle.net has nothing newer, it tells you when Blizzard last saved the character. Blizzard saves a character when you log out of it, so a level you reached a moment ago shows up after you log out.",
+						"The menu now opens on a right-click as well as a click."
+					]
+				},
+				{
+					"title": "Your characters",
+					"items": [
+						"Refresh on your Profile now says, when nothing changed, that Blizzard saves a character’s level when you log out of it."
+					]
+				}
+			]
+		},
+		{
+			"date": "2026-11",
+			"version": "2.185.5",
+			"title": "Refresh Reads Your Real Level",
+			"summary": "Refresh on your Profile now takes every character’s level from its own Battle.net profile.",
+			"sections": [
+				{
+					"title": "Your characters",
+					"items": [
+						"Refresh could still say \"up to date\" and leave a character at its old level: whose profile to read came only from Battle.net’s lagging list of your characters, and a version that list left out was skipped. Every character from level 10 now has its own profile read when you press Refresh, so its level is the one the game has.",
+						"Opening the app does the same for every character still levelling, even when that list doesn’t answer.",
+						"The character page no longer writes that list’s older levels over newer ones.",
+						"If Battle.net can’t be checked, Refresh says so instead of \"up to date\"."
+					]
+				}
+			]
+		},
+		{
+			"date": "2026-11",
+			"version": "2.185.4",
+			"title": "Your Real Level",
+			"summary": "Refreshing your characters now picks up the level you reached in game, and keeps up with renamed and deleted characters.",
+			"sections": [
+				{
+					"title": "Your characters",
+					"items": [
+						"Battle.net’s list of your characters can lag hours behind the game, so a character you levelled could still show its old level after Refresh. A character still levelling now has its own Battle.net profile read for its level, which is current from the moment you log out.",
+						"A level is never lowered by that lagging list.",
+						"A character you deleted, or changed faction (which gives it a new identity on Battle.net), now leaves your list when you open the app, once Battle.net confirms it is gone, not only when you sign in again."
+					]
+				},
+				{
+					"title": "Renamed characters",
+					"items": [
+						"A character renamed in game keeps its guild, rank and roster notes: the hourly guild sync now recognises it by its Battle.net id instead of taking it for one member leaving and another joining.",
+						"If you were playing as that character in the app, you stay on it, under its new name, instead of being sent back to choose a character."
+					]
+				}
+			]
+		}
+	]
+}

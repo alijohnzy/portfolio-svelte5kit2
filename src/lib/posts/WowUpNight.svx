@@ -1,0 +1,34 @@
+---
+title: 'WowUpNight: A Native World of Warcraft Addon Manager'
+name: 'WowUpNight'
+date: '2026-06-03'
+img: 'images/projects/wowupnight-icon.png'
+summary: 'A fork of the WowUp addon manager, rebuilt with Tauri and Svelte: a tenth of the download and much faster to start.'
+tags: ['Tauri', 'Svelte 5', 'Rust', 'Desktop app']
+repo: 'https://github.com/alijohnzy/WowUpNight'
+url: 'https://github.com/alijohnzy/WowUpNight/releases/latest'
+kind: 'project'
+type: 'Desktop app'
+thumb: 'images/projects/wowupnight-thumb.webp'
+order: 3
+updates: 'releases'
+---
+
+<a href="https://github.com/alijohnzy/WowUpNight" target="_blank">
+<img alt="WowUpNight's My Addons page" src="/images/projects/wowupnight-shot.webp" />
+</a>
+
+WowUpNight is an unofficial fork of [WowUp](https://wowup.io), the World of Warcraft addon manager, rebuilt as a small native app for Windows, macOS and Linux. WowUp's addon sources, scanning, matching and updating are the WowUp team's work; I moved the app from Electron and Angular to Tauri and Svelte and added features of my own.
+
+What is different:
+
+- Downloads are 11–15 MB instead of 111–128 MB, because it uses the system's webview instead of shipping a browser
+- On Linux it is running a third of a second after launch, where WowUp takes 1.9 seconds, and it uses less memory
+- Each WoW version gets its own colour, so you always know which game you are looking at
+- You can set up one WoW version from another: see which addons are missing and copy an addon's settings across
+- Filters by provider (CurseForge, Wago and others), a night look, and a tray mode that stays out of the way
+- It updates itself from GitHub releases, and can roll back to an earlier build
+
+The Angular-to-Svelte port also served as the real-world test case for my [Svelte 5 Migration Analyst](/posts/SvelteMigrationAnalyst).
+
+Download it here: <https://github.com/alijohnzy/WowUpNight/releases/latest>

@@ -1,0 +1,38 @@
+---
+title: 'Taskuni: Checklists and Procedures, One Step at a Time'
+name: 'Taskuni'
+date: '2026-09-26'
+img: 'images/projects/taskuni-icon.png'
+summary: 'Write the Steps once, follow them every time. A free, private app for checklists and procedures.'
+tags: ['SvelteKit 3', 'Svelte 5', 'Convex', 'PWA', 'Encryption']
+url: 'https://taskuni.com'
+kind: 'project'
+type: 'Web app'
+thumb: 'images/projects/taskuni-thumb.webp'
+order: 1
+---
+
+<a href="https://taskuni.com" target="_blank">
+<img alt="Taskuni's home page with a Task being followed on a phone" src="/images/projects/taskuni-shot.webp" />
+</a>
+
+Taskuni holds the instructions for the things you do again and again, walks you through them every time, and keeps count. You write a Task once as a list of Steps, then follow it one Step at a time whenever it comes round. You can try it right on the page, with nothing to sign up for.
+
+What people write stays encrypted on their own devices, and syncing between devices is optional.
+
+What a Task can do:
+
+- Group Steps into Sections, and add a one-off Step to a single run without changing the Task
+- Ask for an Answer at a Step: a choice, text, a number or a date
+- Share a Scale (like Strongly disagree to Strongly agree) across questions, so a Task works as a survey
+- Remember earlier Answers and offer them again, and link Answers that belong together
+- Keep Sensitive Tasks off notifications, window titles and app-switcher previews
+- Show the answers, the stats and a calendar of every run, and write a Task with AI
+
+Built with:
+
+- SvelteKit 3 and Svelte 5, with Tailwind CSS v4 and bits-ui
+- A service worker, so it installs as an app and works offline
+- Convex for the optional sync between devices
+
+Try it here: <https://taskuni.com>

@@ -1,0 +1,69 @@
+{
+	"source": "https://github.com/alijohnzy/svelte5-migration-analyst/blob/HEAD/CHANGELOG.md",
+	"updates": [
+		{
+			"date": "2026-07-29",
+			"version": "0.2.0",
+			"summary": "Validated against a complete 49-component Angular 17 → Svelte 5 production port, which found two correctness bugs and one methodological error. All three are fixed and regression-tested.",
+			"sections": [
+				{
+					"title": "Fixed",
+					"items": [
+						"**`attribute.mjs` per-package attribution was unsound.** It weighted packages by original `sourcesContent` length, crediting them for tree-shaken code. Measured error: **26×** on FontAwesome (547 KB attributed, 20.2 KB emitted), against a documented ±15% tolerance — and because shares are normalised, that error was subtracted from every other package. Now decodes the sourcemap `mappings` VLQ and charges emitted spans; agrees with an independent count to 2.5%.",
+						"**`analyze.mjs` could not see separate-template components.** Its detector required markup inside the `.ts` file, so Angular and Options-API Vue components were invisible. Measured: **12 components found, 49 present**, and every derived estimate low by ~4×. Now detects `@Component` and charges linked templates and styles to the component's size tier.",
+						"**Route counts were inferred from directory names.** Five directories under `pages/` were tab panels inside one template; the app had one route. Now parses declared route paths from router config and warns when `pages/` directories outnumber them.",
+						"**Packages the UI never imports were counted as removable.** `axios` was classed \"eliminated → fetch\" while arriving transitively through a domain library the migration never touched. Both scripts now check import sites and report a `transitive` bucket. Framework runtimes and polyfills are exempt — Next.js pages never `import 'next'`.",
+						"**Component libraries were classed `swap` (net saving zero).** Measured: 697 KB of Angular Material + CDK became **72.5 KB**, with CSS falling from ~459 KB to 47 KB, because most usage became plain markup rather than another library. Reclassified `partial`, and the swap bucket is now labelled an upper bound."
+					]
+				},
+				{
+					"title": "Added",
+					"items": [
+						"**`predict.mjs`** — records the assessment's claims as falsifiable predictions (metric, comparison, value, known risk), then scores them against fresh measurements at each phase gate. Unresolvable metrics report `unresolved` rather than silently passing.",
+						"**Deployment-target detection** — Electron, Tauri, Capacitor, React Native, web. Non-web targets raise a hazard: the bundle is read from local disk, so Lighthouse does not apply and bytes are not latency.",
+						"**`references/desktop-apps.md`** — what to measure instead: parse+compile benchmarking, packaged builds with a control metric, PSS not RSS, and the `file://` integration surface no browser E2E suite reaches.",
+						"**`references/translate-angular.md`, `translate-react.md`, `translate-vue.md`** — line-by-line mapping tables covering component shell, template syntax, state, DI, routing, forms and component libraries, with the naive-but-wrong translations called out. The Angular one is validated against the real port.",
+						"**`references/field-notes.md`** — lessons from completed migrations: silent CSS failure, audit lenses and their blind spots, defects concentrating in failure paths, benchmark controls.",
+						"Hazards for UI files importing Node builtins, and for single-route apps where SvelteKit's routing addresses nothing the app has.",
+						"16 new tests (36 total), including a regression test that fails against the old attribution method and cross-reference checks across all docs."
+					]
+				},
+				{
+					"title": "Changed",
+					"items": [
+						"`dep-map.json` grew to 154 packages; entries carrying numbers from the reference port are marked `MEASURED`.",
+						"Phase 1 exit criteria now require a prediction scorecard, an explicit statement of what the pilot did *not* touch, and at least one check whose failure mode is visual.",
+						"Phase 4 exit criteria now require the four audit lenses."
+					]
+				}
+			]
+		},
+		{
+			"date": "2026-07-27",
+			"version": "0.1.0",
+			"summary": "Initial release.",
+			"sections": [
+				{
+					"title": "Added",
+					"items": [
+						"**`analyze.mjs`** — framework detection, component inventory tiered by complexity, hook density, hazard detection, and transitive dependency closure resolved from the real `node_modules` tree (npm/yarn hoisted layouts and pnpm's virtual store).",
+						"**`attribute.mjs`** — per-package shipped-byte attribution from build sourcemaps, with exact gzip/brotli totals and a provable size ceiling. Auto-detects Next, SvelteKit, Vite, Nuxt and Gatsby output directories.",
+						"**`dep-map.json`** — ~130 packages classified as `runtime` / `native` / `partial` / `swap` / `keep`, each naming the exact Svelte API that replaces it, plus a hazards list.",
+						"**Reference docs** — measurement rules, current Svelte 5 API surface with anti-patterns, Svelte MCP workflow, migration playbook, and report template.",
+						"**Svelte MCP integration** — `svelte-autofixer` wired in as a per-component quality gate; `get-documentation` consulted before using an unfamiliar API.",
+						"**Approval gate** — the skill pauses before writing the roadmap to put contested dependency decisions to the user.",
+						"Plugin and marketplace manifests, MIT license, CI, and smoke tests."
+					]
+				},
+				{
+					"title": "Notes",
+					"items": [
+						"Verified against svelte 5.56.8, @sveltejs/kit 2.70.1, vite 8.1.5.",
+						"SvelteKit remote functions are **experimental** at Kit 2.70.1 and are deliberately kept off the migration critical path.",
+						"Measured reference points included in the docs: a minimal SvelteKit client bundle at 28.3 KB gzip / 25.4 KB brotli, and SvelteKit's 0 runtime dependencies against 57 toolchain devDependencies."
+					]
+				}
+			]
+		}
+	]
+}

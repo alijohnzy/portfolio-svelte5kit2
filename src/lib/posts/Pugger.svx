@@ -1,0 +1,38 @@
+---
+title: 'Pugger: Teams, Guilds & Events for World of Warcraft'
+name: 'Pugger'
+date: '2025-02-19'
+img: 'images/projects/pugger-icon.png'
+summary: 'A real-time guild and team platform for World of Warcraft, with rosters, events, attendance and Discord sign-ups.'
+tags: ['SvelteKit', 'Svelte 5', 'Convex', 'OAuth', 'PWA']
+url: 'https://pugger.app'
+kind: 'project'
+type: 'Web platform'
+thumb: 'images/projects/pugger-thumb.webp'
+order: 4
+updates: 'whats-new:alijohnzy/wowsu'
+---
+
+<a href="https://pugger.app" target="_blank">
+<img alt="Pugger's landing page: Find great people to play with" src="/images/projects/pugger-shot.webp" />
+</a>
+
+Pugger (formerly Guild Hive) is a platform for running World of Warcraft guilds and teams: "real teams, as fast as a pug." Players sign in with their Battle.net account, find a team that plays when they do, and sign up for events right from Discord.
+
+For the people running a guild, it covers the day-to-day work:
+
+- A real-time roster with class colors, specs, Raider.IO scores, tags, roles and online status
+- Event scheduling with RSVPs, recurring events and invites targeted by tag
+- Attendance marking, points leaderboards, custom leaderboards and seasons
+- Roster sync straight from the game's SavedVariables file through the File System Access API
+- Per-rank permissions for every panel and action, plus a full audit log of every change
+- Opt-in push notifications for event reminders, and installation as a Progressive Web App
+
+Built with:
+
+- SvelteKit and Svelte 5 (runes), with Tailwind CSS v4
+- Convex for the database and real-time sync
+- A custom Battle.net OAuth 2.0 flow with PKCE
+- Bun, Vitest and Playwright, deployed on Vercel
+
+Try it here: <https://pugger.app>

@@ -1,8 +1,18 @@
 ---
 title: 'My_Stuff: Fully Progressive Web App'
+name: 'My_Stuff'
 date: '2020-10-10'
-img: 'mystufflogo.png'
+img: 'images/mystufflogo.png'
+kind: 'project'
+type: 'PWA'
+summary: 'A note-taking PWA for every platform that keeps all of your notes on your own device.'
+tags: ['Svelte', 'SvelteKit', 'IndexedDB', 'PWA']
+url: 'https://mystuff-murex.vercel.app/'
+repo: 'https://github.com/alijohnzy/myStuff'
+thumb: 'images/projects/mystuff-thumb.webp'
+order: 7
 ---
+
 <br/>
 <a href="https://mystuff-murex.vercel.app/" target="_blank" style="display: flex; flex-direction: row; justify-content: space-evenly; max-width: 100%" >
   <img style="max-width: 30%" alt="mystuff-gif1" src="/images/mystuffgif/gif1.gif"  />
@@ -14,11 +24,11 @@ My latest and greatest web app. It's a note-taking app made with Svelte that is 
 All user data is stored in the local system to prevent personal data leak. Currently, I have been working on it to expand functionalities. <a href="https://mystuff-murex.vercel.app/" target="_blank">Try here</a>
 
 Some features are:
+
 - Compatibility with IOS, Android, macOS, Windows, and Linux,
 - Lightning fast processing due to Svelte 5 and Tailwind,
 - Uses Sveltekit for routing,
 - IndexedDB for async local-only data storage,
 - Easy navigation with a simple design
 
-
-For more information repository, click here: <https://github.com/gageracer/myStuff>
+For more information repository, click here: <https://github.com/alijohnzy/myStuff>

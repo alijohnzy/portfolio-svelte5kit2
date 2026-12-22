@@ -1,7 +1,17 @@
 ---
 title: 'Sudokusu - A free Sudoku game'
+name: 'Sudokusu'
 date: '2025-01-31'
-img: 'sudokuicon.png'
+img: 'images/sudokuicon.png'
+kind: 'project'
+type: 'PWA game'
+summary: 'A free Sudoku game with no ads and no data collection. Built in two weeks, and it plays offline.'
+tags: ['SvelteKit', 'Tailwind CSS', 'PWA']
+url: 'https://sudokusu.vercel.app'
+repo: 'https://github.com/alijohnzy/sudokusu'
+thumb: 'images/projects/sudokusu-thumb.webp'
+order: 5
+updates: 'releases'
 ---
 
 <a href="https://sudokusu.vercel.app/" style="display: flex; ; flex-direction: row; justify-content: space-evenly; max-width: 100%" target="_blank">
@@ -12,6 +22,7 @@ img: 'sudokuicon.png'
 Frustrated with ad-filled Sudoku games, I decided to create my own clean, minimalist solution. Built in just two weeks, Sudokusu is a completely free, privacy-focused Sudoku game with no ads or data collection.
 
 Key features:
+
 - 100% ad-free experience
 - Pure client-side implementation
 - Zero data collection
@@ -21,6 +32,7 @@ Key features:
 - Progress saving
 
 Built with:
+
 - SvelteKit for the framework
 - Tailwind CSS for styling
 - PWA capabilities for offline play
@@ -31,4 +43,4 @@ I focused on creating a distraction-free experience that respects user privacy. 
 
 Try it here: <a href="https://sudokusu.vercel.app/" target="_blank">Sudokusu</a>
 
-For the source code: <a href="https://github.com/gageracer/sudokusu" target="_blank">GitHub Repository</a>
+For the source code: <a href="https://github.com/alijohnzy/sudokusu" target="_blank">GitHub Repository</a>
