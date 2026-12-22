@@ -33,4 +33,4 @@ I focused on creating a distraction-free experience that respects user privacy. 
 
 Try it here: <a href="https://sudokusu.vercel.app/" target="_blank">Sudokusu</a>
 
-For the source code: <a href="https://github.com/gageracer/sudokusu" target="_blank">GitHub Repository</a>
+For the source code: <a href="https://github.com/alijohnzy/sudokusu" target="_blank">GitHub Repository</a>

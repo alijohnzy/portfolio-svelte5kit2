@@ -14,7 +14,7 @@
 		]}
 	>
 		<li class="w-6">
-			<a href="https://github.com/gageracer" target="_blank" title="GitHub">
+			<a href="https://github.com/alijohnzy" target="_blank" title="GitHub">
 				<img src="/images/svgs/github.svg" alt="github" />
 			</a>
 		</li>

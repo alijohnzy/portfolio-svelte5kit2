@@ -22,4 +22,4 @@ Some features are:
 - IndexedDB for async local-only data storage,
 - Easy navigation with a simple design
 
-For more information repository, click here: <https://github.com/gageracer/myStuff>
+For more information repository, click here: <https://github.com/alijohnzy/myStuff>

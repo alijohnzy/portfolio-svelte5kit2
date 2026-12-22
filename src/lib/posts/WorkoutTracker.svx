@@ -1,0 +1,27 @@
+---
+title: '4-Day Plan: An Offline Workout Tracker'
+date: '2026-07-28'
+img: 'projects/workout-icon.png'
+summary: 'An offline-first workout tracker for a gym with no signal: one HTML file, no build step, no account, no server.'
+tags: ['PWA', 'Vanilla JS', 'Offline-first']
+url: 'https://alijohnzy.github.io/workout-tracker/'
+repo: 'https://github.com/alijohnzy/workout-tracker'
+---
+
+<a href="https://alijohnzy.github.io/workout-tracker/" target="_blank" style="display: flex; justify-content: center">
+<img alt="The 4-Day Plan home screen with the four training days" src="/images/projects/workout-shot.webp" style="max-width: 300px" />
+</a>
+
+I built 4-Day Plan for a basement gym with no signal. It's an offline-first workout tracker you install on your phone: one HTML file, with no build step, no dependencies, no account and no server. It comes with a 4-day upper/lower gym split and a 2-day home plan that needs nothing but a mat.
+
+What it does:
+
+- Walks through a warm-up, one exercise per screen, then a cool-down, with target sets, reps and coaching cues
+- Starts a rest timer when you log a set; it counts to a deadline, so it stays accurate when the phone freezes the page
+- Saves one photo per exercise on the device, handy for a machine's seat and pin settings
+- Lets you build your own plans and share one as a link, with the whole plan encoded in the URL
+- Keeps your history as a calendar, a list and progress charts per lift
+
+Try it here: <https://alijohnzy.github.io/workout-tracker/>
+
+Source code: <https://github.com/alijohnzy/workout-tracker>

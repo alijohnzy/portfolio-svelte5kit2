@@ -1,0 +1,22 @@
+---
+title: 'Label Map: A Power BI Custom Map Visual'
+date: '2026-10-27'
+summary: 'A Power BI map visual that prints a value label and bubble text on every point, with careful geocoding.'
+tags: ['TypeScript', 'Power BI', 'Leaflet', 'Geocoding']
+repo: 'https://github.com/alijohnzy/pbi-label-map'
+url: 'https://github.com/alijohnzy/pbi-label-map/releases/latest'
+---
+
+Label Map is a custom map visual for Power BI. It takes the same fields as the built-in Azure Maps visual (Location, Latitude, Longitude, Legend, Size and Tooltips) and adds two of its own: a Label value and Bubble text, which print any measure or column next to and inside each point.
+
+Highlights:
+
+- Labels and bubble text, each with its own formatting, and overlapping labels hidden by priority
+- Up to 60 legend colors that keep their color through filters, and a legend you click to filter
+- Grey street base maps, auto-zoom on filter, and cross-filtering with the rest of the report
+- Geocoding through OpenStreetMap (free) or Azure Maps, saved into the report so viewers never wait for it
+- Careful address handling: state and province checks, a bundled table of about 42,000 US ZIP codes, and tolerance for messy Excel exports
+
+It's written in TypeScript on Leaflet and ships as a `.pbiviz` file, so using it needs no Node or build tools.
+
+Download it here: <https://github.com/alijohnzy/pbi-label-map/releases/latest>

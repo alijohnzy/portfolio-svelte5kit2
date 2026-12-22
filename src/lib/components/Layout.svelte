@@ -14,7 +14,7 @@
 		</p>
 		<p>
 			Here is some of my work so far. There are more if you want to check on my
-			<a href="https://github.com/gageracer" target="_blank">GitHub</a> like games, small prototypes and
+			<a href="https://github.com/alijohnzy" target="_blank">GitHub</a> like games, small prototypes and
 			such.
 		</p>
 	</section>

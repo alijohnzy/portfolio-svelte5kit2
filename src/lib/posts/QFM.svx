@@ -4,7 +4,7 @@ date: '2018-07-02'
 img: 'mentor48x.png'
 ---
 
-<a href="https://gageracer.github.io/QFM/" target="_blank" style="display: flex; flex-direction: row; justify-content: space-evenly; max-width: 100%" >
+<a href="https://alijohnzy.github.io/QFM/" target="_blank" style="display: flex; flex-direction: row; justify-content: space-evenly; max-width: 100%" >
   <img alt="QFM Profile Screen" src="/images/qfm.png" />
 </a>
 
@@ -16,4 +16,4 @@ Main features are:
 - Standalone chat panel,
 - Quest-like task system to promote users (e.g., certificate for task completion issued by the university administration)
 
-For more information repository is here: <https://github.com/gageracer/QFM>
+For more information repository is here: <https://github.com/alijohnzy/QFM>
