@@ -29,6 +29,13 @@ describe('groupPosts', () => {
 		expect(featured.every((post) => post.kind === 'project' && post.thumb)).toBe(true);
 		expect(experience.every((post) => post.kind !== 'project')).toBe(true);
 	});
+
+	it('lists featured projects by a unique order', () => {
+		const orders = groupPosts().featured.map((post) => post.order);
+		expect(orders.every((order) => Number.isInteger(order))).toBe(true);
+		expect(orders).toEqual(orders.toSorted((a, b) => a! - b!));
+		expect(new Set(orders).size).toBe(orders.length);
+	});
 });
 
 describe('getPost', () => {

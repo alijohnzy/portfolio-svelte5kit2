@@ -24,6 +24,8 @@ export type PostMeta = {
 	img?: AssetPath;
 	/** 800x500 screenshot, relative to `static/`. Projects with one are featured. */
 	thumb?: AssetPath;
+	/** Place among the featured projects, lowest first. Every featured project needs one. */
+	order?: number;
 };
 
 export type Post = PostMeta & { slug: string };
@@ -44,11 +46,13 @@ export function getPosts(): Post[] {
 	return posts;
 }
 
-/** Posts grouped the way the home page lists them, each group newest first. */
+/** Posts grouped the way the home page lists them: featured projects by `order`, the rest newest first. */
 export function groupPosts() {
 	const projects = posts.filter((post) => post.kind === 'project');
 	return {
-		featured: projects.filter((post) => post.thumb),
+		featured: projects
+			.filter((post) => post.thumb)
+			.toSorted((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity)),
 		archive: projects.filter((post) => !post.thumb),
 		experience: posts.filter((post) => post.kind !== 'project')
 	};

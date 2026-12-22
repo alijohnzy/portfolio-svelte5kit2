@@ -10,6 +10,7 @@ url: 'https://github.com/alijohnzy/WowUpNight/releases/latest'
 kind: 'project'
 type: 'Desktop app'
 thumb: 'images/projects/wowupnight-thumb.webp'
+order: 3
 ---
 
 <a href="https://github.com/alijohnzy/WowUpNight" target="_blank">

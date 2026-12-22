@@ -3,6 +3,7 @@
 	import Tags from '#lib/components/Tags.svelte';
 	import { groupPosts, period, urlLabel, year } from '#lib/posts.ts';
 	import { trackSections } from '#lib/sections.svelte.ts';
+	import { shotName } from '#lib/shots.ts';
 
 	const { featured, archive, experience } = groupPosts();
 </script>
@@ -37,7 +38,9 @@
 						alt=""
 						width="800"
 						height="500"
-						loading="lazy"
+						data-shot={post.slug}
+						style:view-transition-name={shotName(post.slug)}
+						style:view-transition-class="shot"
 						class="aspect-8/5 w-full rounded-xl border border-edge bg-panel object-cover transition-transform duration-300 group-hover:scale-[1.015]"
 					/>
 					<div class="flex min-w-0 flex-col">

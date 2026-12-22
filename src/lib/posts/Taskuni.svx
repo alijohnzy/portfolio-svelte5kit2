@@ -9,6 +9,7 @@ url: 'https://taskuni.com'
 kind: 'project'
 type: 'Web app'
 thumb: 'images/projects/taskuni-thumb.webp'
+order: 1
 ---
 
 <a href="https://taskuni.com" target="_blank">

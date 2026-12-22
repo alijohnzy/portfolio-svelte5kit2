@@ -4,6 +4,7 @@
 	import '../app.css';
 	import { onNavigate } from '$app/navigation';
 	import Sidebar from '#lib/components/Sidebar.svelte';
+	import { shotReady } from '#lib/shots.ts';
 
 	const { children } = $props();
 
@@ -11,10 +12,14 @@
 		if (navigation.shallow && navigation.type === 'goto') return;
 		if (!document.startViewTransition) return;
 
+		// The project being opened, or the one being left: its screenshot flies between the pages.
+		const slug = navigation.to?.params?.slug ?? navigation.from?.params?.slug;
+
 		return new Promise((resolve) => {
 			document.startViewTransition(async () => {
 				resolve();
 				await navigation.complete;
+				if (slug) await shotReady(slug);
 			});
 		});
 	});

@@ -47,9 +47,10 @@ Formatting is Prettier with tabs, single quotes, no trailing commas, a print wid
 **Posts are mdsvex files.** Each project, job or degree is a `.svx` file in `src/lib/posts/`. To add one, add a `.svx` file there; nothing else needs registering. The frontmatter is typed as `PostMeta` in `src/lib/posts.ts`, and `src/lib/posts.spec.ts` fails if a post is missing a required field or points at an image that doesn't exist.
 
 - Required: `title` (the post page's h1), `name` (the short name the lists show, such as `Taskuni` or `Cisco Systems`), `date` (`YYYY-MM-DD`; for a job, the start), `kind` (`project`, `work` or `education`), `type` (a short label such as `Web app`) and `summary` (one sentence, also the page's meta description).
-- Optional: `tags` (shown as chips), `url` (live site; a GitHub `/releases` URL is labelled "Download"), `repo`, `end` (`YYYY-MM-DD`, for jobs), `img` (logo, shown in the post header) and `thumb`.
+- Optional: `tags` (shown as chips), `url` (live site; a GitHub `/releases` URL is labelled "Download"), `repo`, `end` (`YYYY-MM-DD`, for jobs), `img` (logo, shown in the post header), `thumb` and `order`.
 - `img` and `thumb` are paths relative to `static/`, such as `images/projects/taskuni-thumb.webp`, and are typed as `AssetPath`, so `asset()` takes them directly.
 - A `project` with a `thumb` (an 800x500 screenshot) is featured on the home page with its screenshot; a `project` without one goes in the Archive table; `work` and `education` go under Experience. `groupPosts()` makes that split.
+- Featured projects are listed by `order` (lowest first), not by date, so every featured project needs a unique `order`; the spec fails otherwise. Archive and Experience are newest first, and a post page's newer/older links always follow the dates.
 
 - `src/lib/posts.ts` loads every post with `import.meta.glob(..., { eager: true })`. The slug is the filename without its extension. `getPosts()` returns the frontmatter sorted by date, newest first. `getPost(slug)` adds the compiled component as `content` and the neighbouring posts by date as `newer` and `older`.
 - `src/routes/posts/[slug]/+page.ts` is a universal load: it returns the post, including the component, and throws a 404 for unknown slugs. `+page.svelte` renders the header (type, date, title, summary, tags, Visit and Source buttons) from the frontmatter, then `data.content`, then newer/older links.
@@ -57,7 +58,9 @@ Formatting is Prettier with tabs, single quotes, no trailing commas, a print wid
 
 **Layout.** The design is a two-column split at `lg`: `src/routes/+layout.svelte` puts `Sidebar.svelte` in a sticky left column and the page in the right one; below `lg` the sidebar stacks above the page. The layout also turns on View Transitions through `onNavigate`.
 
-- `Sidebar.svelte` holds the profile photo (it swaps to `profile2.jpeg` on hover), the name, the role and tagline, the section nav, the resume button and the GitHub, LinkedIn and Codewars links. The name is the page's h1 on `/` only; post pages have their own h1.
+- A featured project's screenshot flies between the home page and its post, in both directions (`src/lib/shots.ts`). The home screenshot and the post's lead image share the `view-transition-name` `shot-<slug>` and the `view-transition-class` `shot`, which `app.css` animates. On the post page, the `leadImage` attachment names the first `img` in the body, or the flex row of images around it (Sudokusu, My_Stuff). So a featured post's body should open with its main screenshot. `onNavigate` waits up to 400 ms for that image to decode before the new page is captured. A view-transition name must be unique on a page, so don't reuse `shot-*` names elsewhere.
+
+- `Sidebar.svelte` holds the profile photo (a joke: after 4 seconds of hovering it swaps to the surprised `profile2.jpeg`, through a CSS `transition-delay` on the way in only), the name, the role and tagline, the section nav, the resume button and the GitHub, LinkedIn and Codewars links. The name is the page's h1 on `/` only; post pages have their own h1.
 - The section nav (Projects, Archive, Experience, listed in `src/lib/sections.svelte.ts`) links to `/#id` and is hidden below `lg`. On the home page, the `trackSections` attachment updates the shared `reading` state on scroll, and the sidebar highlights that section. Section ids on the home page must match that list.
 - The home page (`src/routes/+page.svelte`) has no About text by design: the owner wants the apps shown, not a description of themselves.
 

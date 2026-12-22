@@ -25,34 +25,43 @@
 </script>
 
 <aside
-	class="flex flex-col gap-6 px-6 pt-12 pb-4 sm:px-10 lg:sticky lg:top-0 lg:h-dvh lg:overflow-y-auto lg:border-r lg:border-line lg:py-20 lg:pr-10 lg:pl-16"
+	class="flex flex-col gap-5 px-6 pt-8 pb-2 sm:px-10 sm:pt-12 lg:sticky lg:top-0 lg:h-dvh lg:gap-6 lg:overflow-y-auto lg:border-r lg:border-line lg:py-20 lg:pr-10 lg:pl-16"
 >
-	<a href={resolve('/')} class="group relative block size-20 shrink-0" aria-label="Home">
-		<img
-			src={asset('images/profile.jpeg')}
-			alt=""
-			width="80"
-			height="80"
-			class="size-20 rounded-3xl border-2 border-accent/35 object-cover"
-		/>
-		<img
-			src={asset('images/profile2.jpeg')}
-			alt=""
-			width="80"
-			height="80"
-			class="absolute inset-0 size-20 rounded-3xl border-2 border-accent object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-		/>
-	</a>
-
-	<div class="space-y-2">
-		<svelte:element
-			this={home ? 'h1' : 'p'}
-			class="text-4xl leading-none font-extrabold tracking-tight text-heading lg:text-[2.6rem]"
+	<!-- Below lg the photo sits beside the name; from lg up everything stacks. -->
+	<div class="grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-4 lg:grid-cols-1 lg:gap-y-2">
+		<!-- Hover the photo for 4 seconds and it changes: the delay only applies on the way in. -->
+		<a
+			href={resolve('/')}
+			class="group relative block size-16 shrink-0 sm:size-20 lg:mb-4"
+			aria-label="Home"
 		>
-			John Can Aygin
-		</svelte:element>
-		<p class="text-[17px] font-semibold text-accent">Front-end & full-stack engineer</p>
-		<p class="max-w-xs leading-relaxed text-pretty">
+			<img
+				src={asset('images/profile.jpeg')}
+				alt=""
+				width="80"
+				height="80"
+				class="size-full rounded-2xl border-2 border-accent/35 object-cover sm:rounded-3xl"
+			/>
+			<img
+				src={asset('images/profile2.jpeg')}
+				alt=""
+				width="80"
+				height="80"
+				class="absolute inset-0 size-full rounded-2xl border-2 border-accent object-cover opacity-0 transition-opacity duration-100 group-hover:opacity-100 group-hover:delay-4000 sm:rounded-3xl"
+			/>
+		</a>
+
+		<div class="space-y-1.5 lg:space-y-2">
+			<svelte:element
+				this={home ? 'h1' : 'p'}
+				class="text-3xl leading-none font-extrabold tracking-tight text-heading sm:text-4xl lg:text-[2.6rem]"
+			>
+				John Can Aygin
+			</svelte:element>
+			<p class="font-semibold text-accent sm:text-[17px]">Front-end & full-stack engineer</p>
+		</div>
+
+		<p class="col-span-2 leading-relaxed text-pretty lg:col-span-1 lg:max-w-xs">
 			I build fast, private, installable apps for the web.
 		</p>
 	</div>

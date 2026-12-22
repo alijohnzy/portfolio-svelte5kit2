@@ -10,6 +10,7 @@ tags: ['Svelte', 'SvelteKit', 'IndexedDB', 'PWA']
 url: 'https://mystuff-murex.vercel.app/'
 repo: 'https://github.com/alijohnzy/myStuff'
 thumb: 'images/projects/mystuff-thumb.webp'
+order: 7
 ---
 
 <br/>

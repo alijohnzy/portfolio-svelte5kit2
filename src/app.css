@@ -68,3 +68,31 @@
 @utility button-primary {
 	@apply border-accent bg-accent text-accent-ink hover:bg-accent-soft hover:text-accent-ink;
 }
+
+/* Page transitions (started in +layout.svelte). A project's screenshot flies between the home
+   page and its post; see src/lib/shots.ts. */
+::view-transition-group(.shot) {
+	animation-duration: 450ms;
+	animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+::view-transition-image-pair(.shot) {
+	overflow: clip;
+	border-radius: var(--radius-xl);
+}
+
+/* The screenshot and the lead image can differ in shape: crop instead of stretching. */
+::view-transition-old(.shot),
+::view-transition-new(.shot) {
+	height: 100%;
+	object-fit: cover;
+	object-position: top;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	::view-transition-group(*),
+	::view-transition-old(*),
+	::view-transition-new(*) {
+		animation: none !important;
+	}
+}

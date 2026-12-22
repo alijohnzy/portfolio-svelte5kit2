@@ -10,6 +10,7 @@ tags: ['SvelteKit', 'Tailwind CSS', 'PWA']
 url: 'https://sudokusu.vercel.app'
 repo: 'https://github.com/alijohnzy/sudokusu'
 thumb: 'images/projects/sudokusu-thumb.webp'
+order: 5
 ---
 
 <a href="https://sudokusu.vercel.app/" style="display: flex; ; flex-direction: row; justify-content: space-evenly; max-width: 100%" target="_blank">

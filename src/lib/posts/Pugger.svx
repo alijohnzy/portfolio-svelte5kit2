@@ -9,6 +9,7 @@ url: 'https://pugger.app'
 kind: 'project'
 type: 'Web platform'
 thumb: 'images/projects/pugger-thumb.webp'
+order: 4
 ---
 
 <a href="https://pugger.app" target="_blank">

@@ -2,6 +2,7 @@
 	import { asset, resolve } from '$app/paths';
 	import Tags from '#lib/components/Tags.svelte';
 	import { period, urlLabel } from '#lib/posts.ts';
+	import { leadImage } from '#lib/shots.ts';
 	import { formatDate } from '#lib/utils.ts';
 	import type { PageProps } from './$types';
 
@@ -62,7 +63,8 @@
 	{/if}
 </header>
 
-<div class="mt-8">
+<!-- A featured project's lead image flies in from, and back to, its home-page screenshot. -->
+<div class="mt-8" {@attach data.thumb && leadImage(data.slug)}>
 	<Content />
 </div>
 
